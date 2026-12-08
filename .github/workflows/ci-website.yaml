@@ -23,7 +23,7 @@ jobs:
     needs: changed-files-check
     if: needs.changed-files-check.outputs.any_changed == 'true'
     timeout-minutes: 10
-    runs-on: ubuntu-latest
+    runs-on: jog
     services:
       postgres:
         image: postgres:18
@@ -63,7 +63,7 @@ jobs:
   ci-website-status-check:
     if: always() && !cancelled()
     timeout-minutes: 5
-    runs-on: ubuntu-latest
+    runs-on: jog
     needs: [changed-files-check, website-build]
     steps:
       - name: Fail job if any needs failed

@@ -27,7 +27,7 @@ jobs:
     needs: changed-files-check
     if: needs.changed-files-check.outputs.any_changed == 'true'
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: jog
     strategy:
       matrix:
         task: [build, typecheck, lint]
@@ -48,7 +48,7 @@ jobs:
     needs: changed-files-check
     if: needs.changed-files-check.outputs.any_changed == 'true'
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: jog
     steps:
       - name: Cancel Previous Runs
         uses: styfle/cancel-workflow-action@0.11.0
@@ -70,7 +70,7 @@ jobs:
           retention-days: 1
   renderer-sb-test:
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: jog
     needs: renderer-sb-build
     env:
       STORYBOOK_URL: http://localhost:6008
@@ -100,7 +100,7 @@ jobs:
   ci-front-component-renderer-status-check:
     if: always() && !cancelled()
     timeout-minutes: 5
-    runs-on: ubuntu-latest
+    runs-on: jog
     needs:
       [
         changed-files-check,

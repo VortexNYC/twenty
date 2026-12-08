@@ -10,7 +10,7 @@ on:
 jobs:
   preview-environment:
     timeout-minutes: 310
-    runs-on: ubuntu-latest
+    runs-on: jog
     steps:
       - name: Checkout PR
         uses: actions/checkout@v4

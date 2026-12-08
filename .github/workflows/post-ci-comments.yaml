@@ -11,7 +11,7 @@ permissions:
 jobs:
   dispatch-breaking-changes:
     if: github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
+    runs-on: jog
     timeout-minutes: 5
     steps:
       - name: Get PR number from workflow run
